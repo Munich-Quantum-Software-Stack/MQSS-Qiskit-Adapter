@@ -35,11 +35,17 @@ class MQSSQiskitJob(JobV1):
     when a job is submitted via MQSSQiskitBackend.run."""
 
     def __init__(
-        self, backend: Backend, job_id: str, job_request: CircuitJobRequest, **kwargs
+        self,
+        backend: Backend,
+        job_id: str,
+        job_request: CircuitJobRequest,
+        memory: bool = False,
+        **kwargs,
     ) -> None:
         super().__init__(backend, job_id, **kwargs)
         self.client: MQSSClient = backend.client
         self.job_request: CircuitJobRequest = job_request
+        self.memory = memory
 
     def submit(self):
         return NotImplementedError("Submit jobs via the MQSSQiskitJob class.")
@@ -91,9 +97,7 @@ class MQSSQiskitJob(JobV1):
                 {
                     "shots": sum(_counts.values()),
                     "success": True,
-                    "data": {
-                        "counts": Counts(_counts),
-                    },
+                    "data": self._experiment_data(_counts),
                 }
                 for _counts in res_counts
             ],
@@ -104,3 +108,16 @@ class MQSSQiskitJob(JobV1):
             },
         }
         return Result.from_dict(result_dict)
+
+    def _experiment_data(self, counts: dict) -> dict:
+        """Build the experiment data. MQSS returns only counts, so when memory is
+        requested the per-shot memory is reconstructed from them (shot order is not
+        preserved)."""
+        data = {"counts": Counts(counts)}
+        if self.memory:
+            data["memory"] = [
+                hex(int(bits.replace(" ", ""), 2))
+                for bits, n in counts.items()
+                for _ in range(n)
+            ]
+        return data

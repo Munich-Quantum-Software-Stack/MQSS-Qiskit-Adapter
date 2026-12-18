@@ -117,6 +117,7 @@ class MQSSQiskitBackend(BackendV2):
         no_modify: bool = False,
         qasm3: bool = True,
         queued: bool = False,
+        memory: bool = False,
         **options,
     ) -> MQSSQiskitJob:
         """Submit a circuit/batch of circuits to the backend
@@ -127,6 +128,8 @@ class MQSSQiskitBackend(BackendV2):
             no_modify (bool): do not modify/transpile the circuit
             qasm3 (bool): use QASM3 format to send the circuit
             queued (bool): enqueue (for limited time) the job while backend is offline
+            memory (bool): return per-shot measurement memory, reconstructed from the
+                counts (required by BackendSamplerV2)
 
         Returns:
             An instance of MQSSQiskitJob
@@ -154,4 +157,4 @@ class MQSSQiskitBackend(BackendV2):
         )
 
         job_id = self.client.submit_job(job_request)
-        return MQSSQiskitJob(self, job_id, job_request)
+        return MQSSQiskitJob(self, job_id, job_request, memory=memory)

@@ -46,19 +46,19 @@ def fake_backend():
     return MQSSQiskitBackend(client=FakeClient(), name="EQE1", resource_info=info)
 
 
-@pytest.mark.backend
+@pytest.mark.mock
 def test_memory_from_counts(fake_backend, test_circuit):
     result = fake_backend.run(test_circuit, shots=5, memory=True).result()
     assert sorted(result.results[0].data.memory) == ["0x0"] * 3 + ["0x3"] * 2
 
 
-@pytest.mark.backend
+@pytest.mark.mock
 def test_no_memory_by_default(fake_backend, test_circuit):
     result = fake_backend.run(test_circuit, shots=5).result()
     assert not hasattr(result.results[0].data, "memory")
 
 
-@pytest.mark.backend
+@pytest.mark.mock
 def test_backend_sampler_v2(fake_backend, test_circuit):
     primitives = pytest.importorskip("qiskit.primitives")
     if not hasattr(primitives, "BackendSamplerV2"):

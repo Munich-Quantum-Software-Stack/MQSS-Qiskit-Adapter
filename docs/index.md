@@ -1,5 +1,8 @@
 # Welcome to MQSS Qiskit Adapter Documentation
 
+![MQSS logo](img/mqss_logo.svg#only-light){ width="300" }
+![MQSS logo](img/mqss_logo_dark.svg#only-dark){ width="300" }
+
 This is the documentation for the MQSS Qiskit Adapter.
 
 ## Getting Started

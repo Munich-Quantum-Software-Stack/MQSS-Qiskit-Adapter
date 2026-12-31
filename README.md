@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Munich-Quantum-Software-Stack/MQSS-Qiskit-Adapter/develop/docs/img/mqss_logo_dark.svg">
+    <img src="https://raw.githubusercontent.com/Munich-Quantum-Software-Stack/MQSS-Qiskit-Adapter/develop/docs/img/mqss_logo.svg" alt="MQSS logo" width="300">
+  </picture>
+</p>
+
 # MQSS Qiskit Adapter
 
 [![Documentation](https://img.shields.io/badge/Documentation-Read%20the%20Docs-blue)](https://munich-quantum-software-stack.github.io/MQSS-Interfaces/qiskit/index.html)
